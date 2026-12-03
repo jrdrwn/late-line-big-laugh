@@ -10,6 +10,12 @@ if (LINE.length < 1 || LINE.length > 140 || LINE.trim().length === 0) {
   process.exit(1);
 }
 
+// Smoke-test mode: validate the entry and report, without writing /output.
+if (new Set(process.argv.slice(2)).has("--verify")) {
+  console.log(`verify ok: ${LINE.length} chars, UTF-8, within gate 1-140`);
+  process.exit(0);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
 console.log(LINE);
